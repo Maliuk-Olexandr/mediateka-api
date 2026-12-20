@@ -6,6 +6,8 @@ REST API for personal media lists. It runs only locally.
 
 - `PRD.md`: product features, business rules and open questions. Read it before you add or change a feature, an endpoint, validation, or the behavior of status, rating or completion date.
 - `ROADMAP.md`: read it when you pick, start or finish a planned task.
+- `docs/openapi.yaml`: OpenAPI description of the API. When you add, change or remove an endpoint, update it in the same change.
+- `specs/`: feature specifications, one file per feature. Read the feature's file before you plan, implement, test or review that feature.
 
 ## Checks
 
