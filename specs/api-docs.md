@@ -36,7 +36,8 @@ The feature is ready when:
 - **Different `PORT`:** the page sends requests to the port that the server runs on, with no edit to the description.
 - **No session:** the page still opens; a "Try it out" request to `/media` or `/auth/me` gets the API's normal 401.
 - **Delete from the page:** the item is deleted permanently, with no extra confirmation.
-- **Description file missing or invalid:** the server does not start, and the error names the file.
+- **Description file missing or invalid:** the server does not start, and the error names the file. Invalid means that the YAML does not parse or that `openapi`, `info` or `paths` is missing. Other mistakes in the description do not stop the server.
+- **Description file changed while the server runs:** the page and `/docs/openapi.yaml` show the change after a restart.
 - **Unknown list parameter:** the description of `GET /media` says that unknown parameters, such as `?type=movie`, are ignored and the full list is returned.
 - **Rating of a completed item:** the description says that it can be replaced but not removed.
 

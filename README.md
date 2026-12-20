@@ -43,6 +43,12 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+With the server running, open <http://localhost:3000/docs>. The Swagger UI page describes every endpoint and can send requests ("Try it out"). These requests change the real data in the database.
+
+The OpenAPI description is in `docs/openapi.yaml`, and the server also returns it at <http://localhost:3000/docs/openapi.yaml>. The server reads this file only at startup, so restart it after you change the file.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
