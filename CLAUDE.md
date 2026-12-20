@@ -5,6 +5,7 @@ REST API for personal media lists. It runs only locally.
 ## Docs
 
 - `PRD.md`: product features, business rules and open questions. Read it before you add or change a feature, an endpoint, validation, or the behavior of status, rating or completion date.
+- `ROADMAP.md`: read it when you pick, start or finish a planned task.
 
 ## Checks
 
