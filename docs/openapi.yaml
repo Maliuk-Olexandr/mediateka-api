@@ -166,7 +166,7 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns one page of the list, newest first.
+        Returns one page of the list, newest first. With `sort`, the list is in rating order instead.
 
         Unknown query parameters, such as `?type=movie`, are ignored: the response is the same as without them.
       security:
@@ -177,6 +177,20 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Order of the list. Without it, the list is newest first.
+
+            - `rating_desc`: highest rating first.
+            - `rating_asc`: lowest rating first.
+
+            In both directions, items without a rating come after all rated items. Items with the same rating, and the items without a rating, are newest first. Works together with `status` and pagination.
+
+            Any other value, such as `rating`, returns 400. More than one `sort` in a request returns 400.
+          schema:
+            type: string
+            enum: [rating_desc, rating_asc]
         - name: page
           in: query
           description: Page number. A page after the last one has an empty `items`.
@@ -219,11 +233,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ValidationError"
-              example:
-                message: "perPage: Too big: expected number to be <=100"
-                errors:
-                  perPage:
-                    - "Too big: expected number to be <=100"
+              examples:
+                perPage:
+                  summary: perPage is too big
+                  value:
+                    message: "perPage: Too big: expected number to be <=100"
+                    errors:
+                      perPage:
+                        - "Too big: expected number to be <=100"
+                sort:
+                  summary: Invalid sort value
+                  value:
+                    message: 'sort: Invalid option: expected one of "rating_desc"|"rating_asc"'
+                    errors:
+                      sort:
+                        - 'Invalid option: expected one of "rating_desc"|"rating_asc"'
         "401":
           $ref: "#/components/responses/Unauthorized"
         "500":
