@@ -32,6 +32,8 @@ export const mediaSortSchema = z.enum(["rating_desc", "rating_asc"]);
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  // A repeated `type` arrives as an array and fails here with a 400.
+  type: mediaTypeSchema.optional(),
   // A repeated `sort` arrives as an array and fails here with a 400.
   sort: mediaSortSchema.optional(),
   page: z.coerce.number().int().min(1).default(1),
@@ -42,6 +44,7 @@ export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type MediaSortValue = z.infer<typeof mediaSortSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;

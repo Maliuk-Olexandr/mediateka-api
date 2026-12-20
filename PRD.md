@@ -7,7 +7,7 @@ A REST API for one person to keep a personal list of books, movies, series and g
 ## Features
 
 - **Account:** register with email and password, log in, log out, see the current user.
-- **List:** create, view, update and delete items. The list is paginated, newest first, and can be filtered by status.
+- **List:** create, view, update and delete items. The list is paginated, newest first, and can be filtered by status and by type.
 - **Completion:** mark an item as completed and rate it.
 
 ## Business rules
@@ -39,6 +39,6 @@ The owner has not confirmed these one by one. Ask before you change them.
 2. Should a user be able to remove a rating and keep the item completed? Today they can only replace it.
 3. What does "completed" mean for a series (a season or the whole series) and for a game?
 4. May a user have two items with the same title and type? Today they can.
-5. Should an unknown list parameter, such as `?type=movie`, return an error? Today it is ignored and the full list is returned.
+5. Should an unknown list parameter, such as `?foo=bar`, return an error? Today it is ignored and the full list is returned.
 6. Which limits are fixed product decisions: title length, password length, session length, page size?
 7. What is the next planned change to the product?

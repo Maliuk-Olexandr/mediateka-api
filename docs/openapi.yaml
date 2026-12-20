@@ -168,7 +168,7 @@ paths:
       description: |
         Returns one page of the list, newest first. With `sort`, the list is in rating order instead.
 
-        Unknown query parameters, such as `?type=movie`, are ignored: the response is the same as without them.
+        Unknown query parameters, such as `?foo=bar`, are ignored: the response is the same as without them.
       security:
         - sessionCookie: []
       parameters:
@@ -177,6 +177,14 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. Works together with `status`, `sort` and pagination: `totalItems` and `totalPages` count only items of this type. With no items of this type, `items` is empty and `totalItems` is 0.
+
+            Any other value, such as `film`, `Movie` or an empty value, returns 400. More than one `type` in a request returns 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: |
@@ -248,6 +256,13 @@ paths:
                     errors:
                       sort:
                         - 'Invalid option: expected one of "rating_desc"|"rating_asc"'
+                type:
+                  summary: Invalid type value
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
         "401":
           $ref: "#/components/responses/Unauthorized"
         "500":
